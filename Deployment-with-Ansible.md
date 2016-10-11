@@ -6,6 +6,7 @@ We provide an Ansible playbook that can be used for deploying the (python) hubs.
    * You get two files:
       * badgepi-key - this one you keep on the man server
       * badgepi-key.pub - this goes to the hub
+   * **Make sure the permission of badgepi-key are set to 600**
 
 * Install ansible:
 ```
@@ -15,8 +16,8 @@ sudo mkdir -p /etc/ansible
 * Add your servers to ansible config file (sudo vi /etc/ansible/hosts):
 ```
 [pi]
-hub1 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key.pub
-hub2 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key.pub
+hub1 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key
+hub2 ansible_user=pi ansible_private_key_file=/path_to/badgepi-key
 ```
 * Create an .env file to be sent to the hubs. Set your server ip address, etc:
 ```
