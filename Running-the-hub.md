@@ -1,7 +1,7 @@
 # Background
-Once you finish programming all of your badges, you can use the badge server to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based server to perform these operations. The code was tested mainly on Ubuntu (14.04) and Raspbian.
+Once you finish programming all of your badges, you can use the badge hub to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based hub to perform these operations. The code was tested mainly on Ubuntu (14.04) and Raspbian.
 
-Every time a badge is turned on, it will wait for a server to connect and send the current time so it can initialize the badge's internal clock.
+Every time a badge is turned on, it will wait for a hub to connect and send the current time so it can initialize the badge's internal clock.
 
 # installation
 Install dependencies:
@@ -37,16 +37,16 @@ sudo pip install -r requirements.txt
 ```
 
 # Usage
-1. Go to the Badge server library: src/nRF_server
+1. Go to the Badge hub library: openbadge-hub-py
 2. Create a file called "device_macs.txt", and enter the MAC addresses of your badges. The format for this file is <MAC ADDRESS> <nickname>. Please use the following format for the MAC address: AA:BB:CC:DD:EE:FF
-3. Start the server: sudo ./badge_server.py pull
+3. Start the hub: sudo ./badge_hub.py pull
 
 The pull command continuously scans for badge within range, sends date for uninitialized badges, and pulls data when available.
 
 # Data and file format
 Note - the file format below is obsolete. This section will be updated soon.
 
-The badge server stores the data received from each badge in a separate file (each file name is based on the MAC address). Data is stored in CSV format with the following structure:
+The badge hub stores the data received from each badge in a separate file (each file name is based on the MAC address). Data is stored in CSV format with the following structure:
 
 datetime,voltage,sample length,array of samples
 
