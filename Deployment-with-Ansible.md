@@ -45,6 +45,7 @@ echo "BADGE_SERVER_PORT=8000" >> /etc/ansible/openbadge-hub-py/.env
 * sudo dpkg-reconfigure tzdata
 * Put keys on hub (run these command on the main server). For example:
 ```
+ssh pi@hub1 "mkdir -p .ssh; chmod 750 .ssh;"
 scp badgepi-key.pub pi@hub1:.ssh/authorized_keys
-ssh pi@hub1 "chmod 550 .ssh; chmod 600 .ssh/authorized_keys"
+ssh pi@hub1 "chmod 600 .ssh/authorized_keys"
 ```
