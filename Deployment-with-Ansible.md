@@ -50,3 +50,10 @@ ssh pi@hub1 "mkdir -p .ssh; chmod 750 .ssh;"
 scp badgepi-key.pub pi@hub1:.ssh/authorized_keys
 ssh pi@hub1 "chmod 600 .ssh/authorized_keys"
 ```
+
+# Manually testing the hub
+After deploying the scripts, you can ssh to the hub and make sure everything is set correctly
+* go to ~/openbadge-hub-py
+* run: sudo ./badge_hub.py -m server scan
+
+If everything is set up correctly, the hub will connect to the server, pull a list of badges and start scanning
