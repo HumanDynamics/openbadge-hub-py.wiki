@@ -64,7 +64,7 @@ If everything is set up correctly, the hub will connect to the server, pull a li
       * Important! Make sure you umount all partitions of the sd card before running this command
       * Might be worth running the "sync" command before removing the sd card
 
-* Ansible can be used for running ad-hoc commands on all devices. for examples:
+* Ansible can be used for running ad-hoc commands on all devices. for example:
 ```
 ansible pi -a "/sbin/shutdown -h now" -f 10 --become # where pi is the name of the hosts group
 ```
