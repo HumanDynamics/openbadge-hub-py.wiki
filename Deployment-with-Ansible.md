@@ -57,3 +57,9 @@ After deploying the scripts, you can ssh to the hub and make sure everything is 
 * run: sudo ./badge_hub.py -m server scan
 
 If everything is set up correctly, the hub will connect to the server, pull a list of badges and start scanning
+
+# Misc
+* To save time, you can first setup one raspberry pi and then create an image. Then, use that image instead of the regular one
+      * You can use this command to create an image : sudo dd if=/dev/mmcblk0 of=raspi_installed.img 
+      * Important! Make sure you umount all partitions of the sd card before running this command
+      * Might be worth running the "sync" command before removing the sd card
