@@ -4,6 +4,8 @@ Once you finish programming all of your badges, you can use the badge hub to ini
 Every time a badge is turned on, it will wait for a hub to connect and send the current time so it can initialize the badge's internal clock.
 
 # installation
+Update - a good tutorial by Adafruit described the installation process - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation .
+
 Install dependencies:
 ```
 sudo apt-get update
