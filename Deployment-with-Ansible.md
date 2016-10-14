@@ -32,6 +32,8 @@ echo "BADGE_SERVER_PORT=8000" >> /etc/ansible/openbadge-hub-py/.env
 
 * go to openbadge/playbook and run: ansible-playbook main.yml
 
+The last command will setup all hubs and start pulling data
+
 # Configure hubs
 * Download the Raspbian lite (2016-05-27-raspbian-jessie-lite.img) and install. Instructions can be found [here](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md). In linux:
    * unmount volumes
@@ -66,5 +68,15 @@ If everything is set up correctly, the hub will connect to the server, pull a li
 
 * Ansible can be used for running ad-hoc commands on all devices. for example:
 ```
-ansible pi -a "/sbin/shutdown -h now" -f 10 --become # where pi is the name of the hosts group
+ansible pi -a "/sbin/shutdown -h now" -f 10 --become 
+# where pi is the name of the hosts group
+```
+
+* Use supervisorctl to control whether the hub code is running  
+   * For example, to stop the hub: sudo supervisorctl stop badge_hub
+   * And to start: sudo supervisorctl stop badge_hub
+   * This can be combined with an Ansible ad-hoc command:
+```
+ansible pi -a "/usr/bin/supervisorctl stop badge_hub" -f 10 --become
+# where pi is the name of the hosts group
 ```
