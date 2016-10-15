@@ -33,8 +33,8 @@ source env/bin/activate
 
 Finally clone the project and install the requirements
 ```
-git clone https://github.com/HumanDynamics/OpenBadge.git
-cd OpenBadge
+git clone https://github.com/HumanDynamics/openbadge-hub-py.git
+cd openbadge-hub-py
 sudo pip install -r requirements.txt
 ```
 
