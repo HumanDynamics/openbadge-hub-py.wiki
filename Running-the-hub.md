@@ -4,7 +4,16 @@ Once you finish programming all of your badges, you can use the badge hub to ini
 Every time a badge is turned on, it will wait for a hub to connect and send the current time so it can initialize the badge's internal clock.
 
 # installation
-Update - a good tutorial by Adafruit described the installation process - https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation .
+## Prerequisites
+The main prerequisite (other than using a computer with bluetooth 4.0), is BlueZ 5.23 or higher, preferably 5.29 or higher. The latest Raspbian (Jessie) comes with BlueZ 5.23 wish is not great, but seems to be working. Other version and distributions might not come with BlueZ 5.23+. To check the version on your machine, run:
+```
+bluetoothd -v
+```
+
+## Installing BlueZ 5.XX - Ubuntu 14.04 and Raspbian Wheezy
+If you decided to install a new version of BlueZ, you are likely to need to install it from the source. Here's the procedure we have been using. It's been tested on Raspbian Wheezy and Ubuntu 14.04 and seems to be working well. 
+
+If you are using Raspbian Jessie, skip to the next section
 
 Install dependencies:
 ```
@@ -24,14 +33,20 @@ make -j4
 sudo make install
 ```
 
-Optional - create a new Python Virtualenv
+## Installing BlueZ 5.XX - Raspbian Jessie
+Upgrading BlueZ when an existing 5.XX package already exists is not simple. We have been working on an Ansible script that does that, but it is not ready yet. In the meantime, I recommend reading the following sites for more information:
+* https://learn.adafruit.com/install-bluez-on-the-raspberry-pi/installation - tutorial by Adafruit described the installation process of a new version of BlueZ. I believe they miss some steps there
+* https://www.element14.com/community/community/stem-academy/microbit/blog/2016/09/16/1-microbit-1-raspberry-pi-3-1-bluez-upgrade-1-huge-headache - a comprehensive description of the upgrade process. It it almost complete, but requires some manual execution of a command each time you reboot
+
+## Installing the hub code
+Optional - create a new Python Virtualenv:
 ```
 cd Place/Where/You/Store/Envs/
 virtualenv env
 source env/bin/activate
 ```
 
-Finally clone the project and install the requirements
+clone the project and install the requirements
 ```
 git clone https://github.com/HumanDynamics/openbadge-hub-py.git
 cd openbadge-hub-py
