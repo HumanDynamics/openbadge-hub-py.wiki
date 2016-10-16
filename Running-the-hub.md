@@ -54,11 +54,50 @@ sudo pip install -r requirements.txt
 ```
 
 # Usage
+When starting the hub, it will continuously connect to all badges in range that are listed in the whitelist, update their internal time, give them commands to start recording audio and proximity, and pull data. It is the hub's responsibility to know which data to pull - When sending a pull command data, the hub requests all the data from a specific timestamp onward. In order to know which data to request, the hub keeps a list of timestamps (one for audio, one for proximity) for each badges.
+
+There are two main ways to use the hub - as a standalone machine, or with a backend server. The main difference - in standalone mode the hub uses a configuration file to tell which badges it should connect to, while in server mode the hub connects to the backend server (openbadge-server) to pull a list of devices and synchronize the last timestamps so hubs don't ask for the same data multiple times.
+
+## Standalone mode
+This is the default behavior. 
+
 1. Go to the Badge hub library: openbadge-hub-py
 2. Create a file called "device_macs.txt", and enter the MAC addresses of your badges. The format for this file is <MAC ADDRESS> <nickname>. Please use the following format for the MAC address: AA:BB:CC:DD:EE:FF
 3. Start the hub: sudo ./badge_hub.py pull
 
-The pull command continuously scans for badge within range, sends date for uninitialized badges, and pulls data when available.
+The pull command continuously scans for badge within range, sends date for uninitialized badges, and pulls data when available. If you wish to run the command in the background, you can try:
+```
+nohup sudo ./badge_hub.py pull&
+```
+
+## Server mode
+To use the server mode, you first need to install and configure an openbadge server (see the [openbadge-server](https://github.com/HumanDynamics/openbadge-server) repo). Then:
+
+1. Go to the Badge hub library: openbadge-hub-py
+2. Use the ".env_template" to create a file called ".env" and setup the server address and port
+3. Start the hub: sudo ./badge_hub.py -m server pull
+
+The pull command continuously scans for badge within range, sends date for uninitialized badges, and pulls data when available. If you wish to run the command in the background, you can try:
+```
+nohup sudo ./badge_hub.py -m server pull&
+```
+
+Note - the current hub code will take badges from all projects defined in the server. Future version will limit the hub to see only badges associated to the hub's project 
+
+## Optional parameters of the pull command
+* mode - can be used to determine whether the hub is in standalone or server mode. this option must come BEFORE the pull command (e.g. badge_hub.py -m server pull)
+* recording options - can be used to tell the hub which features to activate in the badges - audio, proximity, both or none. The default is both. Example, if you only want proximity scans: 
+```
+sudo ./badge_hub.py -m server pull -r proximity
+```
+
+## Other useful commands
+The hub has several other useful commands you can use:
+* scan - scans for badges and save the scan results to file, together with the signal strength
+* sync_all - connects to all the badges in the whitelist and try to set their internal clock
+* start_all - connects to all the badges in the whitelist and try to start audio recording and proximity scans
+
+Similarly to the pull command, you can use the "-m server" option to tell the hub to connect to a server.
 
 # Data and file format
 Note - the file format below is obsolete. This section will be updated soon.
