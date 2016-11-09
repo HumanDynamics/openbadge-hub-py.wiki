@@ -35,7 +35,7 @@ echo "BADGE_SERVER_PORT=8000" >> /etc/ansible/openbadge-hub-py/.env
 The last command will setup all hubs and start pulling data
 
 # Configure hubs
-* Make sure hubs synchronize their dates using NTP (preferably the same NTP server)
+* Make sure hubs synchronize their dates using NTP (preferably the same NTP server). **No, seriously. Make sure that the time on all of your hubs and servers is synchronized**
 * Download the Raspbian lite (2016-05-27-raspbian-jessie-lite.img) and install. Instructions can be found [here](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md). In linux:
    * unmount volumes
    * sudo dd bs=4M if=2016-09-23-raspbian-jessie-lite.img of=/dev/mmcblk0 		
@@ -53,7 +53,7 @@ ssh pi@hub1 "mkdir -p .ssh; chmod 750 .ssh;"
 scp badgepi-key.pub pi@hub1:.ssh/authorized_keys
 ssh pi@hub1 "chmod 600 .ssh/authorized_keys"
 ```
-
+* Double check that your hubs sync their time with a NTP server. Have I mentioned how important that is?
 # Manually testing the hub
 After deploying the scripts, you can ssh to the hub and make sure everything is set correctly
 * go to ~/openbadge-hub-py
