@@ -7,7 +7,7 @@ Every time a badge is turned on, it will wait for a hub to connect and send the 
 ## Prerequisites
 You'll need Python 2.7.X, pip and several other libraries:
 ```
-python python-dev libglib2.0-dev python-pip
+sudo apt-get install python python-dev libglib2.0-dev python-pip
 ```
 
 Another prerequisite (other than using a computer with bluetooth 4.0), is BlueZ 5.23 or higher, preferably 5.29 or higher. The latest Raspbian (Jessie) comes with BlueZ 5.23 wish is not great, but seems to be working. Other version and distributions might not come with BlueZ 5.23+. To check the version on your machine, run:
