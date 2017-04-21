@@ -1,3 +1,5 @@
+**This page is outdated and will be updated soon**
+
 We provide an Ansible playbook that can be used for deploying the (python) hubs.
 
 # Setup master server
