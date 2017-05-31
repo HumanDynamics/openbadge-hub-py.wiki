@@ -59,7 +59,7 @@ sudo chmod 750 /media/temp_vol/home/pi/.ssh
 sudo chmod 600 /media/temp_vol/home/pi/.ssh/authorized_keys
 sudo chown -R 1000:1000 /media/temp_vol/home/pi/.ssh
 # Disable connection using password (use keys instead)
-sudo sh -c 'echo "    PasswordAuthentication no" >> /media/temp_vol/etc/ssh/ssh_config'
+sudo sed -i "s/#PasswordAuthentication yes/PasswordAuthentication no/g" /media/temp_vol/etc/ssh/sshd_config
 sudo umount /media/temp_vol
 sync
 ```
