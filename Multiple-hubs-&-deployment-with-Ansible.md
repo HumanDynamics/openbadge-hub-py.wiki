@@ -65,6 +65,7 @@ sync
 ```
 * Connect to raspberry pi and run config tool: sudo raspi-config
    * Expand space
+   * Change password
 * sudo apt-get update
 * sudo apt-get upgrade
 * sudo dpkg-reconfigure tzdata
