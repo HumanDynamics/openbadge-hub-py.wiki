@@ -43,21 +43,32 @@ The last command will setup all hubs and start pulling data
    * sudo dd bs=4M if=2016-09-23-raspbian-jessie-lite.img of=/dev/mmcblk0 		
    * sync
 * mount the book partition and setup
-   * sudo mkdir /media/temp_boot ; sudo mount /dev/mmcblk0p1 /media/temp_boot/
-   * sudo touch /media/temp_boot/ssh
-   * sudo umount /media/temp_boot
-   * sudo mkdir /media/temp_vol ; sudo mount /dev/mmcblk0p2 /media/temp_vol/
-   * sudo sh -c 'echo badgepi-xx > /media/temp_vol/etc/hostname'
-   * sudo umount /media/temp_vol
-   * sync
+```
+# turn on ssh
+sudo mkdir -p /media/temp_boot ; sudo mount /dev/mmcblk0p1 /media/temp_boot/
+sudo touch /media/temp_boot/ssh
+sudo umount /media/temp_boot
+
+sudo mkdir -p /media/temp_vol ; sudo mount /dev/mmcblk0p2 /media/temp_vol/
+# Change hostname
+sudo sh -c 'echo badgepi-xx > /media/temp_vol/etc/hostname'
+# Setup SSH keys
+sudo mkdir -p /media/temp_vol/home/pi/.ssh
+sudo cp badgepi-key.pub /media/temp_vol/home/pi/.ssh/authorized_keys
+sudo chmod 750 /media/temp_vol/home/pi/.ssh 
+sudo chmod 600 /media/temp_vol/home/pi/.ssh/authorized_keys
+sudo chown -R 1000:1000 /media/temp_vol/home/pi/.ssh
+# Disable connection using password (use keys instead)
+sudo sh -c 'echo "    PasswordAuthentication no" >> /media/temp_vol/etc/ssh/ssh_config'
+sudo umount /media/temp_vol
+sync
+```
 * Connect to raspberry pi and run config tool: sudo raspi-config
-   * Change hostname (badgepi-xx)
-   * Change password
    * Expand space
 * sudo apt-get update
 * sudo apt-get upgrade
 * sudo dpkg-reconfigure tzdata
-* Put keys on hub (run these command on the main server). For example:
+* If you haven't yet put key files on hub, you can use the following commands (run these command on the main server). For example:
 ```
 ssh pi@hub1 "mkdir -p .ssh; chmod 750 .ssh;"
 scp badgepi-key.pub pi@hub1:.ssh/authorized_keys
