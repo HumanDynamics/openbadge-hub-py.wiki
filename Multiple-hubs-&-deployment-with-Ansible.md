@@ -42,6 +42,14 @@ The last command will setup all hubs and start pulling data
    * unmount volumes
    * sudo dd bs=4M if=2016-09-23-raspbian-jessie-lite.img of=/dev/mmcblk0 		
    * sync
+* mount the book partition and setup
+   * sudo mkdir /media/temp_boot ; sudo mount /dev/mmcblk0p1 /media/temp_boot/
+   * sudo touch /media/temp_boot/ssh
+   * sudo umount /media/temp_boot
+   * sudo mkdir /media/temp_vol ; sudo mount /dev/mmcblk0p2 /media/temp_vol/
+   * sudo sh -c 'echo badgepi-xx > /media/temp_vol/etc/hostname'
+   * sudo umount /media/temp_vol
+   * sync
 * Connect to raspberry pi and run config tool: sudo raspi-config
    * Change hostname (badgepi-xx)
    * Change password
