@@ -44,7 +44,7 @@ The last command will setup all hubs and start pulling data
       * Using shell: sudo dd bs=4M if=2017-04-10-raspbian-jessie-lite.img of=/dev/mmcblk0
       * Using Etcher (https://etcher.io/)
    * sync
-* mount the book partition and setup
+* Alter files on SD card before placing it in the raspberry Pi:
 ```
 # turn on ssh
 sudo mkdir -p /media/temp_boot ; sudo mount /dev/mmcblk0p1 /media/temp_boot/
