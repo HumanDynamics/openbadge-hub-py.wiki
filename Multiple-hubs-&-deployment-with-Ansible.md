@@ -39,8 +39,10 @@ The last command will setup all hubs and start pulling data
 # Configure hubs
 * Make sure hubs synchronize their dates using NTP (preferably the same NTP server). **No, seriously. Make sure that the time on all of your hubs and servers is synchronized**
 * Download the Raspbian lite (2017-04-10-raspbian-jessie-lite.img) and install. Instructions can be found [here](https://www.raspberrypi.org/documentation/installation/installing-images/linux.md). In linux:
-   * unmount volumes
-   * sudo dd bs=4M if=2017-04-10-raspbian-jessie-lite.img of=/dev/mmcblk0 		
+   * unmount SD card volumes (if exist)
+   * Burn a clean image of Raspbian Jessie. I recommend one of the following methods:
+      * Using shell: sudo dd bs=4M if=2017-04-10-raspbian-jessie-lite.img of=/dev/mmcblk0
+      * Using Etcher (https://etcher.io/)
    * sync
 * mount the book partition and setup
 ```
