@@ -1,3 +1,5 @@
+# !!!Deprecated. Please refer to the README file!!!
+
 # Background
 Once you finish programming all of your badges, you can use the badge hub to initialize the badges and periodically pull data. For this version of the badges, we use a Python-based hub to perform these operations. The code was tested mainly on Ubuntu (14.04) and Raspbian.
 
