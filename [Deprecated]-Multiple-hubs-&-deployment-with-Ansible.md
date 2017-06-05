@@ -1,4 +1,4 @@
-**This page is outdated and will be updated soon**
+# Deprecated. Please refer to the README file
 
 We provide an Ansible playbook that can be used for deploying the (python) hubs.
 
